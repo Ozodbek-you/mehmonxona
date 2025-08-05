@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Users</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 class="mb-4">Barcha foydalanuvchilar ro'yxati</h2>
+
+    <div class="row">
+        {% for u in user %}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    {{ u.name }} {{ u.surname }}
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Phone:</strong> {{ u.phone }}</li>
+                    <li class="list-group-item"><strong>Serial ID:</strong> {{ u.seial_id }}</li>
+                    <li class="list-group-item"><strong>Faolmi:</strong>
+                        {% if u.is_activ %} Ha {% else %} Yo‘q {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+        {% empty %}
+        <p>Foydalanuvchilar topilmadi.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
